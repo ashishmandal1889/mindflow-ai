@@ -1,42 +1,24 @@
 import express from "express";
-
 import {
   createInteractionController,
+  updateInteractionController,
   getInteractionsController,
   getInteractionController,
   deleteInteractionController,
+  deleteAllInteractionsController,
 } from "../controllers/interactionController.js";
-
 import { authenticateFirebaseUser } from "../middleware/authMiddleware.js";
+import { apiRateLimiter } from "../middleware/rateLimitMiddleware.js";
 
 const router = express.Router();
 
-/* Get all reflections for the authenticated user */
-router.get(
-  "/interactions",
-  authenticateFirebaseUser,
-  getInteractionsController
-);
+router.use("/interactions", authenticateFirebaseUser, apiRateLimiter);
 
-/* Get one reflection */
-router.get(
-  "/interactions/:id",
-  authenticateFirebaseUser,
-  getInteractionController
-);
-
-/* Create a reflection */
-router.post(
-  "/interactions",
-  authenticateFirebaseUser,
-  createInteractionController
-);
-
-/* Delete a reflection */
-router.delete(
-  "/interactions/:id",
-  authenticateFirebaseUser,
-  deleteInteractionController
-);
+router.get("/interactions", getInteractionsController);
+router.get("/interactions/:id", getInteractionController);
+router.post("/interactions", createInteractionController);
+router.patch("/interactions/:id", updateInteractionController);
+router.delete("/interactions/:id", deleteInteractionController);
+router.delete("/interactions", deleteAllInteractionsController);
 
 export default router;

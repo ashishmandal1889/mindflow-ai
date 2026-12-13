@@ -2,23 +2,32 @@ import express from "express";
 import {
   synthesizeActionsController,
   analyzeSentimentController,
+  analyzeSessionController,
 } from "../controllers/analysisController.js";
 import { authenticateFirebaseUser } from "../middleware/authMiddleware.js";
+import { aiRateLimiter } from "../middleware/rateLimitMiddleware.js";
 
 const router = express.Router();
 
-/* Protect SMART action synthesis with Firebase authentication */
 router.post(
   "/synthesize-actions",
   authenticateFirebaseUser,
+  aiRateLimiter,
   synthesizeActionsController
 );
 
-/* Protect sentiment analysis with Firebase authentication */
 router.post(
   "/analyze-sentiment",
   authenticateFirebaseUser,
+  aiRateLimiter,
   analyzeSentimentController
+);
+
+router.post(
+  "/analyze-session",
+  authenticateFirebaseUser,
+  aiRateLimiter,
+  analyzeSessionController
 );
 
 export default router;
