@@ -2390,4 +2390,8 @@
   setupVoiceDictation();
   setChatMode("assistant");
   initializeFirebase();
+
+  if (new URLSearchParams(window.location.search).get("demo") === "1") {
+    enterDemoMode();
+  }
 })();
