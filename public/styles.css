@@ -99,6 +99,7 @@ body.is-unauthenticated {
   overflow-x: hidden;
 }
 
+body.is-unauthenticated .app-header,
 body.is-unauthenticated .mobile-menu-btn,
 body.is-unauthenticated .workspace-only {
   display: none !important;
@@ -310,41 +311,48 @@ button {
   height: 22px;
 }
 
-/* Landing Hero */
+/* Sign-In View (ChatGPT-style minimal) */
 .hero-section {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 48px 20px;
+  padding: 24px 16px;
 }
 
 .hero-content {
-  max-width: 620px;
+  width: 100%;
+  max-width: 360px;
   text-align: center;
 }
 
-.hero-title {
-  font-size: 2.4rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.18;
-  color: var(--text-primary);
-  margin-bottom: 14px;
+.signin-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
 }
 
-.hero-subtitle {
-  font-size: 1rem;
-  color: var(--text-secondary);
-  max-width: 500px;
-  margin: 0 auto 28px;
+.hero-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin: 0;
 }
 
 .hero-cta-group {
+  width: 100%;
   display: flex;
-  gap: 12px;
   justify-content: center;
-  flex-wrap: wrap;
+}
+
+.signin-google-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 13px 20px;
+  font-size: 0.94rem;
 }
 
 .cold-start-banner {
